@@ -1250,6 +1250,10 @@ textarea:invalid + .validation-message {
     box-sizing: border-box;
 }
 
+html, body {
+    overflow-x: hidden;
+}
+
 body {
   font-family: 'Baloo Thambi 2', Arial, sans-serif;
     min-height: 100vh;
@@ -1317,16 +1321,14 @@ body {
     margin: 0 auto;
     position: relative;
     bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
 .footer-logo {
-    max-width: 230px;
+    max-width: min(230px, 66vw);
     height: auto;
     object-fit: contain;
     min-height: 40px;
-    width: calc(66vw);
+    width: 100%;
 }
 
 /* Login page specific styles */
@@ -1654,7 +1656,19 @@ body {
 
 .voucher-number-display {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0 10px;
+}
+
+.voucher-logo {
+    display: block;
+    width: min(280px, 70vw);
+    height: auto;
+    margin: 0 auto 24px;
+    object-fit: contain;
 }
 
 .voucher-number-display h2 {
@@ -1665,7 +1679,7 @@ body {
 }
 
 .voucher-number-large {
-    font-size: 48px;
+    font-size: clamp(28px, 8vw, 48px);
     font-weight: bold;
     color: #0078d4;
     letter-spacing: 2px;
@@ -1673,8 +1687,12 @@ body {
     background: #f5f5f5;
     border-radius: 8px;
     border: solid 3px #0078d4;
-    min-width: 300px;
+    max-width: 100%;
+    width: fit-content;
+    margin: 0 auto;
     text-align: center;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
 .voucher-qr-container {

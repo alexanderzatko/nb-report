@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v712';  // Should match ConfigManager.js version
+const CACHE_VERSION = 'v713';  // Should match ConfigManager.js version
 const CACHE_NAME = 'snow-report-cache';
 const FULL_CACHE_NAME = `${CACHE_NAME}-${CACHE_VERSION}`;
 const OFFLINE_PAGE = '/offline.html';
@@ -47,6 +47,7 @@ const urlsToCache = [
   '/images/kredit_eph.svg',
   '/images/nabezky_logo_blue_white.svg',
   '/images/report_nabezky_logo_gs.svg',
+  '/images/strediskovyKupon.png',
   '/images/rolba.jpg',
   '/images/bezkarka.jpg',
 ];
