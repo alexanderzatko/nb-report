@@ -18,11 +18,35 @@ class SettingsManager {
         this.logger = Logger.getInstance();
         this.i18next = i18next;
         this.initialized = false;
+        this.savedFeedbackTimeout = null;
         
         // Set up event listener for settings navigation
         window.addEventListener('showSettings', () => this.show());
         
         SettingsManager.instance = this;
+    }
+
+    showSavedFeedback() {
+        const feedback = document.getElementById('settings-saved-feedback');
+        if (!feedback) {
+            return;
+        }
+
+        feedback.textContent = this.i18next.t('settings.changeSaved');
+        feedback.hidden = false;
+        feedback.classList.remove('is-hiding');
+
+        if (this.savedFeedbackTimeout) {
+            clearTimeout(this.savedFeedbackTimeout);
+        }
+
+        this.savedFeedbackTimeout = setTimeout(() => {
+            feedback.classList.add('is-hiding');
+            setTimeout(() => {
+                feedback.hidden = true;
+                feedback.classList.remove('is-hiding');
+            }, 300);
+        }, 2500);
     }
 
     static getInstance() {
@@ -169,6 +193,7 @@ class SettingsManager {
                             this.updateVoucherUrlField();
                             // Update grooming type selector
                             this.initializeGroomingTypeSelector();
+                            this.showSavedFeedback();
                         }
                     }
                 });
@@ -233,24 +258,23 @@ class SettingsManager {
         const savedUrl = StorageManager.getInstance().getLocalStorage('voucherUrl');
         const defaultUrl = generateDefaultVoucherUrl();
         voucherUrlInput.value = savedUrl || defaultUrl;
+        let lastSavedUrl = voucherUrlInput.value.trim();
 
-        // Save on change
-        voucherUrlInput.addEventListener('change', () => {
+        const saveVoucherUrl = () => {
             const url = voucherUrlInput.value.trim();
-            if (url) {
-                StorageManager.getInstance().setLocalStorage('voucherUrl', url);
-                this.logger.debug('Voucher URL saved:', url);
+            if (!url || url === lastSavedUrl) {
+                return;
             }
-        });
 
-        // Also save on blur
-        voucherUrlInput.addEventListener('blur', () => {
-            const url = voucherUrlInput.value.trim();
-            if (url) {
-                StorageManager.getInstance().setLocalStorage('voucherUrl', url);
-                this.logger.debug('Voucher URL saved on blur:', url);
-            }
-        });
+            StorageManager.getInstance().setLocalStorage('voucherUrl', url);
+            lastSavedUrl = url;
+            this.logger.debug('Voucher URL saved:', url);
+            this.showSavedFeedback();
+        };
+
+        // Save on change / blur (only when value actually changed)
+        voucherUrlInput.addEventListener('change', saveVoucherUrl);
+        voucherUrlInput.addEventListener('blur', saveVoucherUrl);
     }
 
     show() {
@@ -355,12 +379,13 @@ class SettingsManager {
             groomingTypeSelect.value = userDefaultGrooming;
         }
 
-        // Save on change
-        groomingTypeSelect.addEventListener('change', () => {
+        // Save on change (assignment avoids stacking listeners when re-initialized)
+        groomingTypeSelect.onchange = () => {
             const value = groomingTypeSelect.value;
             StorageManager.getInstance().setLocalStorage('defaultGroomingType', value);
             this.logger.debug('Default grooming type saved:', value);
-        });
+            this.showSavedFeedback();
+        };
     }
 
     reset() {

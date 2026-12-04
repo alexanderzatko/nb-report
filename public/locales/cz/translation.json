@@ -38,6 +38,7 @@
   "settings": {
     "title": "Nastavení",
     "returnToDashboard": "Návrat na hlavní stránku",
+    "changeSaved": "Změna byla uložena",
     "skiCenters": {
       "title": "Zpráva středisek"
     },

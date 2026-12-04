@@ -1597,6 +1597,22 @@ body {
     font-size: 14px;
 }
 
+.settings-saved-feedback {
+    margin: 0 20px 16px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 14px;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.settings-saved-feedback.is-hiding {
+    opacity: 0;
+}
+
 .voucher-form-content {
     padding: 20px;
     display: flex;

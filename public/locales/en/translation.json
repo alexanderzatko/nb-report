@@ -38,6 +38,7 @@
   "settings": {
     "title": "Settings",
     "returnToDashboard": "Back to dashboard",
+    "changeSaved": "Your change was saved",
     "skiCenters": {
       "title": "Manage Ski Centers"
     },

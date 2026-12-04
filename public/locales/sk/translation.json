@@ -38,6 +38,7 @@
   "settings": {
     "title": "Nastavenia",
     "returnToDashboard": "Späť na hlavnú stránku",
+    "changeSaved": "Zmena bola uložená",
     "skiCenters": {
       "title": "Správa stredísk"
     },
