@@ -1605,13 +1605,17 @@ body {
     gap: 20px;
 }
 
+.voucher-form-content .voucher-logo {
+    margin: 10px auto 0;
+}
+
 .voucher-buttons {
     display: flex;
     flex-direction: column;
     gap: 15px;
     width: 100%;
     max-width: 300px;
-    margin-top: 40px;
+    margin-top: 10px;
 }
 
 .voucher-button {
